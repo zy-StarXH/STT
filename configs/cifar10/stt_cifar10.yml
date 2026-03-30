@@ -1,0 +1,88 @@
+﻿model: sdt
+dataset: torch/cifar10
+data_dir: ./data/cifar10
+output_dir: ./outputs
+experiment: stt-cifar10
+
+num_classes: 10
+in_channels: 3
+img_size: 32
+patch_size: null
+pooling_stat: "0011"
+time_steps: 4
+chunk_size: 2
+layer: 2
+dim: 256
+mlp_ratio: 4
+num_heads: 8
+spike_mode: lif
+attention_mode: STAtten
+pretrained: false
+TET: false
+TET_means: 1.0
+TET_lamb: 0.0
+
+mean: [0.4914, 0.4822, 0.4465]
+std: [0.2470, 0.2435, 0.2616]
+crop_pct: 1.0
+scale: [1.0, 1.0]
+ratio: [1.0, 1.0]
+interpolation: bicubic
+train_interpolation: bicubic
+hflip: 0.5
+vflip: 0.0
+color_jitter: 0.5
+aa: rand-m9-n1-mstd0.4-inc1
+reprob: 0.0
+remode: const
+recount: 1
+no_aug: false
+
+mixup: 0.5
+cutmix: 0.0
+cutmix_minmax: null
+mixup_prob: 1.0
+mixup_switch_prob: 0.5
+mixup_mode: batch
+mixup_off_epoch: 200
+smoothing: 0.1
+bce_loss: false
+bce_target_thresh: null
+
+amp: false
+batch_size: 64
+val_batch_size: 64
+workers: 8
+seed: 42
+
+opt: adamw
+opt_eps: null
+opt_betas: null
+lr: 0.0003
+min_lr: 0.00001
+weight_decay: 0.06
+momentum: 0.9
+clip_grad: null
+
+sched: cosine
+epochs: 200
+warmup_epochs: 20
+warmup_lr: 0.000001
+cooldown_epochs: 10
+decay_epochs: 30
+decay_rate: 0.1
+patience_epochs: 10
+lr_cycle_mul: 1.0
+lr_cycle_limit: 1
+lr_noise: null
+lr_noise_pct: 0.67
+lr_noise_std: 1.0
+
+train_split: train
+val_split: val
+resume: null
+
+use_topoloss: true
+topoloss_scale: 0.005
+topoloss_factor_h: 1.0
+topoloss_factor_w: 1.0

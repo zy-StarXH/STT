@@ -1,0 +1,16 @@
+﻿__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.DS_Store
+
+outputs/
+data/
+wandb/
+*.pth
+*.pth.tar
+*.pt
+*.ckpt
+*.log
+*.csv
+*.json
